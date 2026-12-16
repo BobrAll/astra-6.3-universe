@@ -1,0 +1,17 @@
+{
+  "name": "astra",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.js --dev",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource-variable/manrope": "5.2.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

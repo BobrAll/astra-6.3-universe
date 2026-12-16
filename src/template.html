@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <title>ASTRA — За пределами Солнца</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f8db97'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas aria-label="Трёхмерная модель космоса"></canvas>
+    <div id="shade"></div>
+    <div id="labels"></div>
+    <header>
+      <div class="cluster">
+        <button id="logo" title="К Солнечной системе" aria-label="К Солнечной системе">
+          <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.25">
+            <circle cx="24" cy="20" r="13.8" />
+            <path d="M10 19C-6 33 4 35 25 25S54 3 35 11" stroke-linecap="round" />
+            <circle cx="40" cy="10" r="3.3" stroke="none" fill="#ffda91" /></svg
+          >Astra
+        </button>
+        <button id="catalog" class="glass pill" title="Каталог объектов (K)">
+          <i data-i="search"></i><span>Каталог</span><kbd>K</kbd>
+        </button>
+      </div>
+      <nav class="glass">
+        <button id="orbit"><i data-i="orbit"></i>Обзор</button>
+        <button id="flight"><i data-i="fly"></i>Свободный полёт</button>
+        <button id="map"><i data-i="map"></i>Карта</button>
+      </nav>
+      <div class="cluster actions">
+        <button class="glass circle" id="sound" title="Включить звук"><i data-i="muted"></i></button>
+        <button class="glass circle" id="settings" title="Настройки"><i data-i="settings"></i></button>
+        <button class="glass circle" id="expand" title="На весь экран"><i data-i="expand"></i></button>
+      </div>
+    </header>
+    <main>
+      <div id="journey" class="glass pill" hidden></div>
+      <section id="galInfo">
+        <div>МЕСТНАЯ ГРУППА</div>
+        <h2>Млечный Путь</h2>
+        <button class="pill primary" id="backHome"></button>
+      </section>
+      <section id="caption">
+        <button id="location" title="Открыть систему">
+          <i data-i="solar"></i><span></span><i data-i="right"></i>
+        </button>
+        <h1></h1>
+        <p id="subtitle"></p>
+        <div class="cluster">
+          <button id="details" class="pill primary">Подробнее<i data-i="arrow"></i></button>
+          <button class="glass pill" id="explore" hidden></button
+          ><button id="night" class="glass circle" title="Ночная сторона" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M20 15a9 9 0 0 1-11-11 8.6 8.6 0 1 0 11 11Z" />
+            </svg></button
+          ><button class="circle glass save" title="В избранное"><i data-i="bookmark"></i></button>
+        </div>
+      </section>
+      <div id="tools">
+        <button id="autoOrbit" class="glass circle" aria-pressed="false" title="Начать облёт (O)">
+          <i data-i="rotate"></i>
+        </button>
+        <button id="whole" class="glass circle" title="Вся галактика (G)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.65"
+          >
+            <path d="M3 16C-1 5 17 1 19 10c1 6-7 10-10 5s5-7 5-3M21 8c5 11-13 15-16 7" />
+            <circle cx="12" cy="12" r="1" fill="currentColor" />
+          </svg>
+        </button>
+        <button class="circle glass" id="reset" title="Вернуть исходный вид (R)">
+          <i data-i="focus"></i>
+        </button>
+        <div class="glass zoom">
+          <button id="plus" title="Приблизить"><i data-i="plus"></i></button>
+          <button id="minus" title="Отдалить"><i data-i="minus"></i></button>
+        </div>
+      </div>
+      <div id="reticle"></div>
+      <section id="pilot">
+        <div id="landing">
+          <span id="localName"></span
+          ><select id="sites" class="glass" hidden aria-label="Район полёта"></select
+          ><span id="coords" hidden></span
+          ><button class="primary pill" id="upOrbit"><i data-i="up"></i>На орбиту</button>
+        </div>
+        <div id="telemetry" class="glass pill"></div>
+        <div id="pad" class="glass"></div>
+        <div id="flighthelp" class="glass">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Полёт</span
+          ><span><kbd>Q</kbd><kbd>E</kbd> Высота</span><span><kbd>Shift</kbd> Ускорение</span
+          ><span><kbd>Esc</kbd> Обзор</span>
+        </div>
+      </section>
+      <footer>
+        <div id="dock" class="glass">
+          <button id="switchRoute" title="Явления Вселенной"><i data-i="spark"></i></button
+          ><button id="prev" title="Предыдущий объект (←)"><i data-i="left"></i></button>
+          <div id="rail"></div>
+          <button id="next" title="Следующий объект (→)"><i data-i="right"></i></button>
+        </div>
+      </footer>
+      <button id="help" title="Управление" class="circle glass"><i data-i="help"></i></button>
+    </main>
+    <div id="backdrop" hidden></div>
+    <aside class="glass" hidden></aside>
+    <div id="notice" role="status"></div>
+    <!-- bundle -->
+  </body>
+</html>
